@@ -29,19 +29,76 @@ mensajería en tiempo real, notificaciones, archivos, asistencia, etc.
 ### 2. Conectar el celular con tu PC (elige UNA forma)
 
 **A. Por cable USB (recomendada: no depende del WiFi ni del router)**
-1. En el celular activa *Opciones de desarrollador → Depuración USB*, conéctalo y acepta
-   **"¿Permitir depuración USB?"**.
-2. Pasa los puertos de la PC al celular por el cable (`adb` está en
-   `%LOCALAPPDATA%\Android\Sdk\platform-tools`, viene con Android Studio):
-   ```bash
-   adb reverse tcp:8081 tcp:8081
-   adb reverse tcp:5000 tcp:5000
+
+Sirve aunque la PC no tenga WiFi: `adb reverse` pasa los puertos de la PC al celular por
+el cable, y el celular ve el backend y Expo como `localhost`. Solo para **Android**.
+
+1. **Consigue `adb`** (no se instala, es una carpeta de unos 17 MB):
+   - Si la PC tiene Android Studio, ya está en `%LOCALAPPDATA%\Android\Sdk\platform-tools`.
+   - Si no (por ejemplo, en la PC de la universidad), copia esa carpeta `platform-tools`
+     desde tu PC en una USB, o descarga **"SDK Platform-Tools for Windows"** de
+     <https://developer.android.com/tools/releases/platform-tools> y descomprímela.
+2. **En el celular** activa la depuración USB:
+   - *Ajustes → Acerca del teléfono →* toca 7 veces *Número de compilación* (activa las
+     *Opciones de desarrollador*).
+   - *Opciones de desarrollador → Depuración USB* → activar.
+3. **Conecta el cable** (debe ser un cable de **datos**, no solo de carga) y acepta en el
+   celular **"¿Permitir depuración USB?"** (marca *Permitir siempre desde esta computadora*).
+4. **Comprueba la conexión**: abre PowerShell dentro de la carpeta `platform-tools` y ejecuta:
+   ```powershell
+   .\adb devices
+   ```
+   Debe salir tu celular con la palabra `device`. Si dice `unauthorized`, acepta el aviso
+   del celular; si no sale nada, prueba otro cable u otro puerto USB.
+5. **Pasa los puertos** (8081 = Expo, 5000 = backend):
+   ```powershell
+   .\adb reverse tcp:8081 tcp:8081
+   .\adb reverse tcp:5000 tcp:5000
    ```
    Si desconectas el cable o reinicias el celular, vuelve a ejecutar estos dos comandos.
-3. Crea el archivo `.env.local` (copia de `.env.example`) con:
+6. **Crea el archivo `.env.local`** (copia de `.env.example`; no se sube a Git, así que
+   después de clonar hay que crearlo) con:
    ```
    EXPO_PUBLIC_API_URL=http://localhost:5000
    ```
+7. **Inicia** el backend (`python run.py`) y la app con `--localhost`:
+   ```powershell
+   npx expo start -c --go --localhost
+   ```
+   Escanea el QR con Expo Go o, en Expo Go, escribe a mano `exp://127.0.0.1:8081`.
+8. Si el login dice que no hay servidor: el celular recuerda el último servidor guardado
+   (por ejemplo, la IP de tu WiFi de casa). Toca **"Servidor: … · Cambiar"**, escribe
+   `http://localhost:5000` y toca **Probar y guardar**.
+
+> Si la PC no tiene internet y Expo se queja, agrega `--offline` al comando del paso 7.
+
+**La app abre, pero dice "No hay conexión con el servidor"**
+
+Casi siempre se perdió el túnel del puerto 5000 (el del backend). Los túneles se borran
+al desconectar el cable, al reiniciar o bloquear mucho rato el celular, o al reiniciarse
+`adb`. El de 8081 puede seguir vivo, por eso la app carga pero no llega al backend.
+
+1. Abre PowerShell **dentro de la carpeta `platform-tools`**. En el Explorador de archivos,
+   entra a la carpeta, escribe `powershell` en la barra de dirección y presiona Enter. Si
+   usas la de Android Studio:
+   ```powershell
+   cd "$env:LOCALAPPDATA\Android\Sdk\platform-tools"
+   ```
+2. Mira qué túneles hay:
+   ```powershell
+   .\adb reverse --list
+   ```
+   Deben salir **dos** líneas: una con `tcp:8081` y otra con `tcp:5000`.
+3. Si falta alguna (o no sale nada), vuelve a crearlas:
+   ```powershell
+   .\adb reverse tcp:5000 tcp:5000
+   .\adb reverse tcp:8081 tcp:8081
+   ```
+4. En la app toca **Reintentar**. No hace falta reiniciar Expo ni el backend.
+
+Si con los dos túneles sigue fallando, revisa que el backend esté prendido (abre
+<http://localhost:5000> en el navegador de la PC) y que el login diga
+**"Servidor: http://localhost:5000"**.
 
 **B. Por WiFi (celular y PC en la misma red)**
 1. Mira la IP de tu PC con `ipconfig` (por ejemplo `192.168.18.64`).
@@ -124,7 +181,11 @@ En el celular, cuando la app pida **permiso de notificaciones**, toca **Permitir
 | Problema | Solución |
 |---|---|
 | Expo Go: *"Can't open this project"* | Inicia con `--go` (o presiona `s`) y vuelve a escanear. |
-| El QR no abre la app | Inicia sesión en Expo Go; con cable, usa `--localhost` y `adb reverse`. |
+| El QR no abre la app | Inicia sesión en Expo Go; con cable, usa `--localhost` y `adb reverse` (o escribe `exp://127.0.0.1:8081` en Expo Go). |
+| `adb devices` no muestra el celular | Cable de solo carga o puerto USB malo: cambia de cable/puerto. En el aviso USB del celular elige *Transferencia de archivos*. |
+| `adb devices` dice `unauthorized` | Acepta **"¿Permitir depuración USB?"** en el celular (desconecta y vuelve a conectar si no aparece). |
+| `adb` no se reconoce como comando | Ejecútalo dentro de la carpeta `platform-tools` y con `.\` delante: `.\adb devices`. |
+| *"No hay conexión con el servidor"* (por cable) | En `platform-tools`: `.\adb reverse --list` debe mostrar `tcp:8081` y `tcp:5000`; si falta uno, `.\adb reverse tcp:5000 tcp:5000` y `.\adb reverse tcp:8081 tcp:8081`. Ver *A. Por cable USB*. |
 | *"No hay conexión con el servidor"* | Revisa que el backend esté prendido, la dirección de `.env.local` (y reinicia con `-c`) o la de **"Servidor: … · Cambiar"** en el login, el firewall o el `adb reverse`. |
 | Los mensajes tardan unos segundos | El WebSocket no conectó y la app usa el respaldo (pregunta cada 2,5 s). Revisa que el backend se haya iniciado con `python run.py` y que tenga `Flask-SocketIO` instalado (`pip install -r requirements.txt`). |
 | No suenan las notificaciones | *Ajustes → Aplicaciones → Expo Go → Notificaciones* → activarlas. La app también muestra un botón **"Activar notificaciones"** en *Avisos* si falta el permiso. |
