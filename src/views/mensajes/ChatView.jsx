@@ -59,6 +59,8 @@ import { validarTexto, validarEnlace, primerError } from '../../utils/validacion
 import { formatearFecha, hoyISO, esFechaValida, sumarDias } from '../../utils/fechas';
 import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
 import { SOMBRA } from '../../config/tema';
+import { validarNota, aNumero } from '../../utils/validaciones';
+import { soloHora, nombreDia, esHoraValida, unirFechaHora } from '../../utils/fechas';
 // <<< FIN KIT DE IMPORTS
 
 const MAXIMO_CARACTERES = 2000;   // el mismo límite que valida la API

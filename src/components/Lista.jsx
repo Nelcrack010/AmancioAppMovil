@@ -19,6 +19,15 @@ import { Ionicons } from '@expo/vector-icons';
 import Texto from './Texto';
 import { COLORES, ESPACIO, RADIO, SOMBRA } from '../config/tema';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useSesion } from '../context/SesionContext';
+import { confirmar, avisar } from '../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../utils/validaciones';
+import { formatearFecha, formatearFechaHora, hoyISO, sumarDias, nombreDia, esFechaValida } from '../utils/fechas';
+import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../config/estados';
+// <<< FIN KIT DE IMPORTS
+
 /**
  * Lista agrupada: una sola tarjeta blanca con filas separadas por una línea fina
  * (como la pantalla de ajustes del celular). Es la forma estándar de mostrar listas

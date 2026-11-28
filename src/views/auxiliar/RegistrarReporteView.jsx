@@ -65,6 +65,9 @@ import { useSesion } from '../../context/SesionContext';
 import { confirmar, avisar } from '../../utils/dialogos';
 import { formatearFecha, formatearFechaHora, sumarDias } from '../../utils/fechas';
 import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
+import { useRef } from 'react';
+import { validarNota, aNumero } from '../../utils/validaciones';
+import { soloHora, nombreDia, esHoraValida, unirFechaHora } from '../../utils/fechas';
 // <<< FIN KIT DE IMPORTS
 
 /**

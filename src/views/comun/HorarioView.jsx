@@ -60,6 +60,9 @@ import { validarTexto, validarEnlace, primerError } from '../../utils/validacion
 import { formatearFecha, formatearFechaHora, esFechaValida, sumarDias } from '../../utils/fechas';
 import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
 import { COLORES, ESPACIO, RADIO, SOMBRA } from '../../config/tema';
+import { useRef } from 'react';
+import { validarNota, aNumero } from '../../utils/validaciones';
+import { soloHora, esHoraValida, unirFechaHora } from '../../utils/fechas';
 // <<< FIN KIT DE IMPORTS
 
 const SEMANA = 'SEMANA';

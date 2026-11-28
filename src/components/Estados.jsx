@@ -21,6 +21,17 @@ import Boton from './Boton';
 import { COLORES, ESPACIO, RADIO } from '../config/tema';
 import { formatearMomentoLocal } from '../utils/fechas';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { Pressable } from 'react-native';
+import { useSesion } from '../context/SesionContext';
+import { confirmar, avisar } from '../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../utils/validaciones';
+import { formatearFecha, formatearFechaHora, hoyISO, sumarDias, nombreDia, esFechaValida } from '../utils/fechas';
+import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../config/estados';
+import { SOMBRA } from '../config/tema';
+// <<< FIN KIT DE IMPORTS
+
 /**
  * Estados de interfaz que pide la propuesta: Cargando, Vacío, Error y Sin conexión.
  * Todas las pantallas usan estos mismos componentes para verse consistentes.

@@ -12,6 +12,18 @@ import React from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { COLORES, FUENTES, TAMANOS } from '../config/tema';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { View, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSesion } from '../context/SesionContext';
+import { confirmar, avisar } from '../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../utils/validaciones';
+import { formatearFecha, formatearFechaHora, hoyISO, sumarDias, nombreDia, esFechaValida } from '../utils/fechas';
+import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../config/estados';
+import { ESPACIO, RADIO, SOMBRA } from '../config/tema';
+// <<< FIN KIT DE IMPORTS
+
 /**
  * Texto: reemplaza a <Text> en toda la app para usar siempre la fuente Lato y los
  * tamaños del tema.

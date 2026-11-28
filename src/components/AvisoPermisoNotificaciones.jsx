@@ -17,6 +17,18 @@ import { Aviso } from './Estados';
 import { estadoPermisoNotificaciones, prepararNotificaciones } from '../services/notificacionesPushService';
 import { ESPACIO } from '../config/tema';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useEffect, useMemo } from 'react';
+import { Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSesion } from '../context/SesionContext';
+import { confirmar, avisar } from '../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../utils/validaciones';
+import { formatearFecha, formatearFechaHora, hoyISO, sumarDias, nombreDia, esFechaValida } from '../utils/fechas';
+import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../config/estados';
+import { COLORES, RADIO, SOMBRA } from '../config/tema';
+// <<< FIN KIT DE IMPORTS
+
 /**
  * Aviso que aparece SOLO si el celular no deja que la app muestre notificaciones
  * (el usuario negó el permiso). Ofrece pedirlo otra vez o abrir los Ajustes del celular.

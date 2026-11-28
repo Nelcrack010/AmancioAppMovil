@@ -69,6 +69,9 @@ import { validarTexto, validarEnlace, primerError } from '../../utils/validacion
 import { formatearFecha, hoyISO, esFechaValida, sumarDias } from '../../utils/fechas';
 import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
 import { RADIO, SOMBRA } from '../../config/tema';
+import { useRef } from 'react';
+import { validarNota, aNumero } from '../../utils/validaciones';
+import { soloHora, nombreDia, unirFechaHora } from '../../utils/fechas';
 // <<< FIN KIT DE IMPORTS
 
 /**

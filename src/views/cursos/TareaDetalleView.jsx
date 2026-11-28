@@ -66,6 +66,9 @@ import { confirmar, avisar } from '../../utils/dialogos';
 import { formatearFecha, hoyISO, esFechaValida, sumarDias } from '../../utils/fechas';
 import { ESTADOS_CITA, ESTADOS_REPORTE } from '../../config/estados';
 import { ESPACIO, RADIO, SOMBRA } from '../../config/tema';
+import { useRef } from 'react';
+import { validarNota, aNumero } from '../../utils/validaciones';
+import { soloHora, nombreDia, esHoraValida, unirFechaHora } from '../../utils/fechas';
 // <<< FIN KIT DE IMPORTS
 
 /**

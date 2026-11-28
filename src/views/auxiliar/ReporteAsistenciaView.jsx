@@ -61,6 +61,9 @@ import { validarTexto, validarEnlace, primerError } from '../../utils/validacion
 import { formatearFecha, formatearFechaHora } from '../../utils/fechas';
 import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
 import { RADIO, SOMBRA } from '../../config/tema';
+import { useRef } from 'react';
+import { validarNota, aNumero } from '../../utils/validaciones';
+import { soloHora, nombreDia, esHoraValida, unirFechaHora } from '../../utils/fechas';
 // <<< FIN KIT DE IMPORTS
 
 /** Rangos rápidos de fechas: [desde, hasta]. */

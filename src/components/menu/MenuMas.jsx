@@ -21,6 +21,15 @@ import { confirmar } from '../../utils/dialogos';
 import { NOMBRES_ROL } from '../../config/estados';
 import { COLORES, ESPACIO, RADIO } from '../../config/tema';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useCallback, useMemo } from 'react';
+import { avisar } from '../../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../../utils/validaciones';
+import { formatearFecha, formatearFechaHora, hoyISO, sumarDias, nombreDia, esFechaValida } from '../../utils/fechas';
+import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
+import { SOMBRA } from '../../config/tema';
+// <<< FIN KIT DE IMPORTS
+
 const DURACION_MS = 240;
 const usarDriverNativo = Platform.OS !== 'web';   // en el navegador no existe el driver nativo
 

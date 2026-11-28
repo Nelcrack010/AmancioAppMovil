@@ -17,6 +17,17 @@ import Texto from '../Texto';
 import { useConexion } from '../../context/ConexionContext';
 import { COLORES, ESPACIO } from '../../config/tema';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { View } from 'react-native';
+import { useSesion } from '../../context/SesionContext';
+import { confirmar, avisar } from '../../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../../utils/validaciones';
+import { formatearFecha, formatearFechaHora, hoyISO, sumarDias, nombreDia, esFechaValida } from '../../utils/fechas';
+import { infoEstado, ESTADOS_CITA, ESTADOS_TAREA, ESTADOS_REPORTE } from '../../config/estados';
+import { RADIO, SOMBRA } from '../../config/tema';
+// <<< FIN KIT DE IMPORTS
+
 /**
  * Aviso visible del modo sin conexión y de las operaciones pendientes (va justo encima
  * de la barra de menú). Al tocarlo se abre la pantalla "Pendientes".

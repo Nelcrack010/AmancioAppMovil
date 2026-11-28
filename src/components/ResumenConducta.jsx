@@ -21,6 +21,18 @@ import { formatearFechaHora } from '../utils/fechas';
 import { ESTADOS_REPORTE, infoEstado, colorNota } from '../config/estados';
 import { COLORES, ESPACIO, RADIO } from '../config/tema';
 
+// >>> KIT DE IMPORTS (para el examen): lo que un componente suele necesitar. Si no se usa, no pasa nada.
+import { useState, useEffect, useCallback, useMemo } from 'react';
+import { Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useSesion } from '../context/SesionContext';
+import { confirmar, avisar } from '../utils/dialogos';
+import { validarTexto, aNumero, primerError } from '../utils/validaciones';
+import { formatearFecha, hoyISO, sumarDias, nombreDia, esFechaValida } from '../utils/fechas';
+import { ESTADOS_CITA, ESTADOS_TAREA } from '../config/estados';
+import { SOMBRA } from '../config/tema';
+// <<< FIN KIT DE IMPORTS
+
 /**
  * ResumenConducta: nota de conducta del bimestre actual, la nota de cada bimestre y los
  * reportes. Lo usan la pantalla del estudiante (MiConducta) y la del personal
